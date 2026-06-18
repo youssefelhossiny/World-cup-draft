@@ -1,0 +1,12 @@
+# Render deployment config. Push this repo to GitHub, then in Render:
+# New > Blueprint, point it at the repo, and set the APISPORTS_KEY env var.
+services:
+  - type: web
+    name: wc-pool
+    runtime: node
+    plan: free            # change to "starter" (~$7/mo) to avoid cold starts
+    buildCommand: ""       # no dependencies to install — pure Node built-ins
+    startCommand: node server.js
+    envVars:
+      - key: APISPORTS_KEY
+        sync: false        # set this in the Render dashboard, not in the repo

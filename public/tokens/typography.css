@@ -1,0 +1,49 @@
+/* ============================================================
+   TYPOGRAPHY — Matchday
+   Archivo = display & numerals (sporty grotesque, tabular figures).
+   Hanken Grotesk = UI / body.
+   ============================================================ */
+:root {
+  --font-display: 'Archivo', system-ui, sans-serif; /* @kind font */
+  --font-body: 'Hanken Grotesk', system-ui, sans-serif; /* @kind font */
+  --font-num: 'Archivo', system-ui, sans-serif; /* @kind font */ /* use with tabular-nums */
+
+  /* Weights */
+  --fw-regular: 400;   /* @kind font */
+  --fw-medium: 500;    /* @kind font */
+  --fw-semibold: 600;  /* @kind font */
+  --fw-bold: 700;      /* @kind font */
+  --fw-extrabold: 800; /* @kind font */
+  --fw-black: 900;     /* @kind font */
+
+  /* Display / heading scale (clamped for responsive heroes) */
+  --fs-hero: clamp(2.6rem, 6vw, 4.5rem);   /* @kind font */ /* 42 -> 72 */
+  --fs-display: clamp(2rem, 4vw, 3rem);    /* @kind font */ /* 32 -> 48 */
+  --fs-h1: 2rem;      /* @kind font */ /* 32 */
+  --fs-h2: 1.5rem;    /* @kind font */ /* 24 */
+  --fs-h3: 1.25rem;   /* @kind font */ /* 20 */
+  --fs-h4: 1.0625rem; /* @kind font */ /* 17 */
+
+  /* Body / UI scale */
+  --fs-lg: 1.0625rem; /* @kind font */ /* 17 */
+  --fs-md: 0.9375rem; /* @kind font */ /* 15 */
+  --fs-sm: 0.8125rem; /* @kind font */ /* 13 */
+  --fs-xs: 0.6875rem; /* @kind font */ /* 11 */
+
+  /* Big stat numerals */
+  --fs-stat-xl: clamp(2.4rem, 5vw, 3.5rem); /* @kind font */
+  --fs-stat-lg: 2rem;     /* @kind font */
+  --fs-stat-md: 1.375rem; /* @kind font */
+
+  /* Line heights */
+  --lh-tight: 1.04;  /* @kind font */
+  --lh-snug: 1.2;    /* @kind font */
+  --lh-normal: 1.5;  /* @kind font */
+
+  /* Letter spacing */
+  --ls-mega: -0.03em;  /* @kind font */ /* big display */
+  --ls-tight: -0.01em; /* @kind font */
+  --ls-normal: 0;      /* @kind font */
+  --ls-wide: 0.04em;   /* @kind font */
+  --ls-label: 0.12em;  /* @kind font */ /* eyebrow / overline uppercase */
+}

@@ -1,0 +1,42 @@
+/* ============================================================
+   EFFECTS — Matchday : shadows, glows, blur, motion, gradients
+   ============================================================ */
+:root {
+  /* Elevation (dark UI — soft black drop + faint top inset highlight) */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.40);
+  --shadow-card: 0 1px 0 rgba(255, 255, 255, 0.04) inset, 0 10px 30px -8px rgba(0, 0, 0, 0.55);
+  --shadow-lg: 0 1px 0 rgba(255, 255, 255, 0.05) inset, 0 24px 60px -12px rgba(0, 0, 0, 0.7);
+  --shadow-pop: 0 18px 50px -10px rgba(0, 0, 0, 0.75);
+
+  /* Accent glows (focus rings, live pills, podium) */
+  --glow-pitch: 0 0 0 1px rgba(22, 224, 138, 0.4), 0 0 24px var(--pitch-glow);
+  --glow-gold: 0 0 0 1px rgba(255, 194, 71, 0.4), 0 0 24px var(--gold-glow);
+  --glow-flare: 0 0 0 1px rgba(255, 67, 97, 0.4), 0 0 22px var(--flare-glow);
+
+  /* Focus ring */
+  --ring: 0 0 0 2px var(--bg-page), 0 0 0 4px var(--pitch-500);
+
+  /* Blur */
+  --blur-sm: 8px;  /* @kind other */
+  --blur-md: 16px; /* @kind other */
+  --blur-lg: 28px; /* @kind other */
+
+  /* Motion — sporty: quick out, gentle settle */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);        /* @kind other */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);    /* @kind other */
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1); /* @kind other */ /* overshoot for rank moves */
+  --dur-fast: 120ms; /* @kind other */
+  --dur-base: 220ms; /* @kind other */
+  --dur-slow: 420ms; /* @kind other */
+  --dur-rank: 600ms; /* @kind other */ /* leaderboard reorder */
+
+  /* Signature gradients & textures */
+  --grad-pitch: linear-gradient(135deg, var(--pitch-400) 0%, var(--pitch-600) 100%); /* @kind color */
+  --grad-gold: linear-gradient(135deg, var(--gold-400) 0%, var(--gold-600) 100%); /* @kind color */
+  --grad-flare: linear-gradient(135deg, var(--flare-400) 0%, var(--flare-600) 100%); /* @kind color */
+  --grad-card: linear-gradient(180deg, rgba(255,255,255,0.035) 0%, rgba(255,255,255,0) 40%); /* @kind color */
+  --grad-hero: radial-gradient(120% 100% at 50% -10%, rgba(22,224,138,0.16) 0%, rgba(22,224,138,0) 55%), var(--bg-page); /* @kind color */
+  /* Faint pitch-line / mesh feel for hero & sunken panels */
+  --grad-spot-gold: radial-gradient(100% 120% at 100% 0%, rgba(255,194,71,0.14) 0%, rgba(255,194,71,0) 60%); /* @kind color */
+}

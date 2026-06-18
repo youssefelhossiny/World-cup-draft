@@ -1,0 +1,98 @@
+/* ============================================================
+   COLORS — Matchday (dark, stadium-night)
+   Base ink scale + accent ramps + semantic aliases + stage colors.
+   ============================================================ */
+:root {
+  /* --- Ink / surface scale (deep cool charcoal) --- */
+  --ink-950: #06080B;   /* page void */
+  --ink-900: #0A0D12;   /* page bg */
+  --ink-850: #0F131A;   /* sunken */
+  --ink-800: #141923;   /* surface */
+  --ink-750: #1A2029;   /* card */
+  --ink-700: #212834;   /* card raised */
+  --ink-650: #2A323F;   /* hairline strong */
+  --ink-600: #353F4E;   /* border */
+  --ink-500: #46525F;
+  --ink-400: #5B6878;
+
+  /* --- Text neutrals --- */
+  --white: #FFFFFF;
+  --text-100: #F3F7FC;  /* hi */
+  --text-200: #C9D2DE;
+  --text-300: #9AA6B5;  /* mid */
+  --text-400: #6C7888;  /* low */
+  --text-500: #4C5663;  /* dim / disabled */
+
+  /* --- Pitch green (primary accent) --- */
+  --pitch-700: #0B9C5E;
+  --pitch-600: #0FC274;
+  --pitch-500: #16E08A;  /* primary */
+  --pitch-400: #45EDA2;
+  --pitch-300: #82F5C0;
+  --pitch-glow: rgba(22, 224, 138, 0.45);
+
+  /* --- Champion gold --- */
+  --gold-600: #E0A21E;
+  --gold-500: #FFC247;  /* podium / champion */
+  --gold-400: #FFD37A;
+  --gold-glow: rgba(255, 194, 71, 0.40);
+
+  /* --- Flare (live / danger / voided) --- */
+  --flare-600: #E62347;
+  --flare-500: #FF4361;
+  --flare-400: #FF7088;
+  --flare-glow: rgba(255, 67, 97, 0.40);
+
+  /* --- Azure (info / secondary accent) --- */
+  --azure-600: #2F6BFF;
+  --azure-500: #4C8DFF;
+  --azure-400: #7AABFF;
+
+  /* --- Podium metals --- */
+  --silver-500: #C9D3DE;
+  --bronze-500: #D08A52;
+
+  /* ============================================================
+     SEMANTIC ALIASES
+     ============================================================ */
+  --bg-void: var(--ink-950);
+  --bg-page: var(--ink-900);
+  --surface-sunken: var(--ink-850);
+  --surface-1: var(--ink-800);
+  --surface-2: var(--ink-750);
+  --surface-3: var(--ink-700);
+
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-default: rgba(255, 255, 255, 0.10);
+  --border-strong: rgba(255, 255, 255, 0.16);
+
+  --text-primary: var(--text-100);
+  --text-secondary: var(--text-300);
+  --text-tertiary: var(--text-400);
+  --text-disabled: var(--text-500);
+  --text-on-accent: #042316;     /* dark text on pitch green */
+  --text-on-gold: #2A1B00;
+
+  --accent: var(--pitch-500);
+  --accent-strong: var(--pitch-600);
+  --accent-soft: rgba(22, 224, 138, 0.14);
+  --gold: var(--gold-500);
+  --gold-soft: rgba(255, 194, 71, 0.14);
+  --danger: var(--flare-500);
+  --danger-soft: rgba(255, 67, 97, 0.13);
+  --info: var(--azure-500);
+  --info-soft: rgba(76, 141, 255, 0.14);
+  --positive: var(--pitch-500);
+
+  /* ============================================================
+     STAGE COLORS — used by chips, brackets, progress
+     azure (group) -> pitch (knockout) -> gold (champion)
+     ============================================================ */
+  --stage-group: var(--azure-500);
+  --stage-r16: #38D0C4;     /* teal */
+  --stage-qf: var(--pitch-500);
+  --stage-sf: #9BE65A;      /* lime */
+  --stage-final: var(--gold-500);
+  --stage-champ: var(--gold-400);
+  --stage-out: var(--text-500);
+}
