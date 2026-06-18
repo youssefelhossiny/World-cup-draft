@@ -5,6 +5,23 @@
   const DS = window.MatchdayWC26DraftTrackerDS_39674b;
   const { CountryChip, RankBadge, Avatar, Badge, StageTrack } = DS;
 
+  // The real knockout rounds (R32 is a provisional best-thirds marker, not a played KO round).
+  const KO_ROUNDS = ["R16", "QF", "SF", "Final", "Champion"];
+
+  // Knockouts have started once any drafted team has reached a real KO round.
+  function koStarted(players) {
+    return players.some((p) => p.teams.some((t) => KO_ROUNDS.includes(t.reached)));
+  }
+
+  // "Alive" = still in contention. During the group stage (before any knockout
+  // is played) every non-voided team is alive. Once knockouts begin, a team is
+  // alive only if it reached a real knockout round; group-stage exits drop out.
+  function isAlive(team, koOn) {
+    if (team.voided) return false;
+    if (!koOn) return true;                 // group stage ongoing — everyone in contention
+    return KO_ROUNDS.includes(team.reached); // knockouts underway — must be in one
+  }
+
   function Breakdown({ team }) {
     const W = window.WC26;
     const rows = team.breakdown.length
@@ -31,8 +48,8 @@
     );
   }
 
-  function PlayerRow({ p, expanded, onToggle, ring }) {
-    const liveTeams = p.teams.filter((t) => !t.voided && t.reached && t.reached !== "GROUP").length;
+  function PlayerRow({ p, expanded, onToggle, ring, koOn }) {
+    const liveTeams = p.teams.filter((t) => isAlive(t, koOn)).length;
     return (
       <div style={{
         background: p.rank === 1 ? "linear-gradient(100deg, var(--gold-soft), var(--surface-2) 45%)" : "var(--surface-2)",
@@ -112,11 +129,12 @@
     useEffect(() => { if (window.lucide) window.lucide.createIcons(); });
 
     const rings = { 1: "gold", 2: "silver", 3: "bronze" };
+    const koOn = koStarted(data.players);
     return (
       <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         {data.players.map((p) => (
           <div key={p.player} ref={(el) => (rowRefs.current[p.player] = el)} className="lb-row-enter">
-            <PlayerRow p={p} ring={rings[p.rank] || null} expanded={expanded === p.player} onToggle={() => setExpanded(expanded === p.player ? null : p.player)} />
+            <PlayerRow p={p} koOn={koOn} ring={rings[p.rank] || null} expanded={expanded === p.player} onToggle={() => setExpanded(expanded === p.player ? null : p.player)} />
           </div>
         ))}
       </div>

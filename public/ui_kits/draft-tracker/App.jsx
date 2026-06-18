@@ -74,7 +74,12 @@
     }, [data, other]);
 
     const leader = ranked.players[0];
-    const teamsAlive = ranked.players.reduce((s, p) => s + p.teams.filter((t) => !t.voided && t.reached && t.reached !== "GROUP" && t.reached !== "R32").length, 0);
+    // "Alive" = still in contention. Before any real knockout round is played
+    // (group stage ongoing) every non-voided team counts; once knockouts start,
+    // only teams in a real KO round (R16+) stay alive.
+    const KO_ROUNDS = ["R16", "QF", "SF", "Final", "Champion"];
+    const koOn = ranked.players.some((p) => p.teams.some((t) => KO_ROUNDS.includes(t.reached)));
+    const teamsAlive = ranked.players.reduce((s, p) => s + p.teams.filter((t) => !t.voided && (!koOn || KO_ROUNDS.includes(t.reached))).length, 0);
     const voidedCount = ranked.players.reduce((s, p) => s + p.teams.filter((t) => t.voided).length, 0);
 
     useEffect(() => { if (window.lucide) window.lucide.createIcons(); });
