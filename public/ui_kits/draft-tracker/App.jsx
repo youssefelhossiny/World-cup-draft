@@ -27,7 +27,7 @@
           </div>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
-              <span style={{ fontFamily: "var(--font-display)", fontWeight: 900, fontSize: "var(--fs-h2)", letterSpacing: "-0.02em", textTransform: "uppercase", color: "var(--text-primary)", lineHeight: 1 }}>Matchday</span>
+              <span style={{ fontFamily: "var(--font-display)", fontWeight: 900, fontSize: "var(--fs-h4)", letterSpacing: "-0.01em", textTransform: "uppercase", color: "var(--text-primary)", lineHeight: 1.05, maxWidth: 320 }}>Better dashboard than dumb and dumber</span>
               {sourceBadge}
             </div>
             <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--text-tertiary)", marginTop: 3 }}>World Cup 2026 · Draft Pool</div>

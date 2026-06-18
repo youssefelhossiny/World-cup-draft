@@ -5,7 +5,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Matchday — WC26 Draft Tracker</title>
+<title>Better dashboard than dumb and dumber — WC26 Draft Tracker</title>
 <link rel="stylesheet" href="../../styles.css" />
 <style>
   html, body { background: var(--bg-page); }
@@ -27,7 +27,6 @@
 <script src="../../_ds_bundle.js"></script>
 <script src="../../data/wc26.js"></script>
 <script>
-  // Surface any uncaught error / unloaded dependency on-screen.
   function showErr(msg){ var e=document.getElementById("err"); if(e){ e.textContent="⚠ "+msg; e.classList.add("show"); } }
   window.addEventListener("error", function(ev){ showErr((ev.error&&ev.error.stack)||ev.message); });
   window.addEventListener("unhandledrejection", function(ev){ showErr("Promise: "+((ev.reason&&ev.reason.stack)||ev.reason)); });
@@ -354,7 +353,7 @@
           </div>
           <div>
             <div style={{ display: "flex", alignItems: "center", gap: 9 }}>
-              <span style={{ fontFamily: "var(--font-display)", fontWeight: 900, fontSize: "var(--fs-h2)", letterSpacing: "-0.02em", textTransform: "uppercase", color: "var(--text-primary)", lineHeight: 1 }}>Matchday</span>
+              <span style={{ fontFamily: "var(--font-display)", fontWeight: 900, fontSize: "var(--fs-h4)", letterSpacing: "-0.01em", textTransform: "uppercase", color: "var(--text-primary)", lineHeight: 1.05, maxWidth: 320 }}>Better dashboard than dumb and dumber</span>
               {sourceBadge}
             </div>
             <div style={{ fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 11, letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--text-tertiary)", marginTop: 3 }}>World Cup 2026 · Draft Pool</div>
